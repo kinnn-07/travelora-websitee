@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelora - Eco Travel</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Fonts for a premium look -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ===== AUTH OVERLAY ===== -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-container">
+            <!-- Left Panel: Branding -->
+            <div class="auth-left">
+                <div class="auth-brand">
+                    <div class="auth-logo">Travel<span>ora</span>.</div>
+                    <p class="auth-tagline">Discover the world's most breathtaking destinations, curated just for you.
+                    </p>
+                </div>
+                <div class="auth-bg-circles">
+                    <div class="circle c1"></div>
+                    <div class="circle c2"></div>
+                    <div class="circle c3"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Forms -->
+            <div class="auth-right">
+
+                <!-- Sign Up Form -->
+                <div id="signup-form" class="auth-form active">
+                    <h2>Create Account</h2>
+                    <p class="auth-subtitle">Join Travelora and start exploring!</p>
+
+                    <div class="auth-input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Your full name" autocomplete="off">
+                    </div>
+                    <div class="auth-input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="off">
+                    </div>
+                    <div class="auth-input-group">
+                        <label>Password</label>
+                        <input type="password" id="signup-password" placeholder="Min. 6 characters">
+                    </div>
+                    <div id="signup-error" class="auth-error"></div>
+                    <button id="signup-submit" class="auth-btn">Create Account</button>
+
+                    <p class="auth-switch">Already have an account? <a href="#" id="go-to-login">Log In</a></p>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form">
+                    <h2>Welcome Back!</h2>
+                    <p class="auth-subtitle">Log in to continue your journey.</p>
+
+                    <div class="auth-input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="login-email" placeholder="you@example.com">
+                    </div>
+                    <div class="auth-input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password">
+                    </div>
+                    <div id="login-error" class="auth-error"></div>
+                    <button id="login-submit" class="auth-btn">Log In</button>
+
+                    <p class="auth-switch">Don't have an account? <a href="#" id="go-to-signup">Sign Up</a></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN SITE (hidden until auth) ===== -->
+    <div id="main-site" style="display:none;">
+
+        <!-- Navigation -->
+        <header class="header">
+            <nav class="navbar">
+                <a href="#" class="logo">Travel<span class="highlight">ora</span>.</a>
+
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#destinations" class="nav-link">Destinations</a></li>
+                    <li class="nav-item"><a href="#" id="my-trips-btn" class="nav-link">My Trips</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Explore the World with <br> <span class="text-gradient">Travelora</span></h1>
+                <p>Your journey to the most beautiful destinations starts here.</p>
+                <a href="#destinations" class="btn btn-primary">Start Planning</a>
+            </div>
+        </section>
+
+        <!-- Destinations Grid -->
+        <section id="destinations" class="destinations section-padding">
+            <div class="container">
+                <h2 class="section-title">Popular Destinations</h2>
+                <p class="section-subtitle">Handpicked luxury packages for you.</p>
+
+                <div class="grid-container">
+                    <!-- Greece -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                alt="Greece">
+                            <span class="price">From ₹85,000</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Santorini, Greece</h3>
+                            <p>White domes, blue seas, and breathtaking sunsets.</p>
+                            <button class="btn btn-outline view-deal-btn" data-dest="greece">View Deal</button>
+                        </div>
+                    </article>
+
+                    <!-- Spain -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                alt="Spain">
+                            <span class="price">From ₹75,000</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Madrid, Spain</h3>
+                            <p>Vibrant culture, historic architecture, and delicious tapas.</p>
+                            <button class="btn btn-outline view-deal-btn" data-dest="spain">View Deal</button>
+                        </div>
+                    </article>
+
+                    <!-- Miami -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1535498730771-e735b998cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                alt="Miami">
+                            <span class="price">From ₹1,10,000</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Miami, USA</h3>
+                            <p>Sun-kissed beaches, art deco district, and nightlife.</p>
+                            <button class="btn btn-outline view-deal-btn" data-dest="miami">View Deal</button>
+                        </div>
+                    </article>
+
+                    <!-- Switzerland -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                                alt="Switzerland">
+                            <span class="price">From ₹1,25,000</span>
+                        </div>
+                        <div class="card-content">
+                            <h3>Swiss Alps, Switzerland</h3>
+                            <p>Snow-capped peaks, scenic trains, and alpine lakes.</p>
+                            <button class="btn btn-outline view-deal-btn" data-dest="switzerland">View Deal</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal Structure -->
+        <div id="trip-modal" class="modal">
+            <div class="modal-content large-modal">
+                <span class="close-modal">&times;</span>
+
+                <div class="modal-header">
+                    <h2 id="modal-title">Destination Name</h2>
+                    <div class="modal-tabs">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="flights">Flights</button>
+                        <button class="tab-btn" data-tab="hotels">Hotels</button>
+                        <button class="tab-btn" data-tab="places">Places to Visit</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews</button>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Overview Tab -->
+                    <div id="tab-overview" class="tab-content active">
+                        <div class="gallery-grid" id="modal-gallery">
+                            <!-- Populated by JS -->
+                        </div>
+                        <h3>3-Day Itinerary</h3>
+                        <div id="modal-itinerary" class="itinerary-details">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Flights Tab -->
+                    <div id="tab-flights" class="tab-content">
+                        <h3>Available Flights</h3>
+                        <ul id="modal-flights" class="flight-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Hotels Tab -->
+                    <div id="tab-hotels" class="tab-content">
+                        <h3>Recommended Hotels</h3>
+                        <div id="modal-hotels" class="cards-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Places Tab -->
+                    <div id="tab-places" class="tab-content">
+                        <h3>Must Visit Places</h3>
+                        <div id="modal-places" class="cards-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div id="tab-reviews" class="tab-content">
+                        <h3>Traveler Reviews</h3>
+                        <div id="modal-reviews" class="reviews-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="price-tag">
+                        <span>Total Approx:</span>
+                        <strong id="modal-price">₹0</strong>
+                    </div>
+                    <button id="book-trip-btn" class="btn btn-primary">Book This Trip</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Trips Modal -->
+        <div id="my-trips-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal close-my-trips">&times;</span>
+                <div class="modal-header">
+                    <h2>My Booked Trips</h2>
+                </div>
+                <div class="modal-body">
+                    <div id="my-trips-list" class="my-trips-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section-padding">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h2>Let's Plan Your Trip</h2>
+                        <p>Have questions? Reach out to us and we'll help you plan the perfect eco-friendly vacation.
+                        </p>
+                        <div class="info-item">
+                            <strong>Email:</strong> hello@travelora.com
+                        </div>
+                        <div class="info-item">
+                            <strong>Phone:</strong> +91 98726 51651
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-content">
+                <div class="footer-logo">Travel<span class="highlight">ora</span>.</div>
+                <p>&copy; 2026 Travelora Travel. All rights reserved. </p>
+            </div>
+        </footer>
+
+    </div><!-- /#main-site -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
